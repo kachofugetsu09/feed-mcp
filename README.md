@@ -37,6 +37,35 @@ cp feed_mcp.example.json feed_mcp.json
 }
 ```
 
+## 配套 Skills
+
+仓库内带了两个可选 skill，建议随 `feed-mcp` 一起安装到 Akashic 工作区：
+
+```text
+┌─ feed-mcp/skills
+│
+├─ feed-manage
+│  └─ 教 Akashic 何时调用 mcp_feed__feed_manage 和 mcp_feed__feed_query
+│
+└─ rsshub-route-finder
+   └─ 帮用户把网页或 Twitter/X 账号转换成 RSS 链接
+```
+
+安装方式：
+
+```bash
+cp -r skills/feed-manage ~/.akashic/workspace/skills/
+cp -r skills/rsshub-route-finder ~/.akashic/workspace/skills/
+```
+
+`rsshub-route-finder` 不强制要求本机运行 RSSHub。没有 RSSHub 时，它仍会识别网页自带 RSS/Atom 链接，并处理 Twitter/X 的 Nitter/xCancel 链接；只有需要自动匹配 Bilibili、GitHub 等 RSSHub 路由时，才需要配置 RSSHub。
+
+如果 RSSHub 跑在远程机器或公开服务上，设置环境变量：
+
+```bash
+export RSSHUB_BASE="https://your-rsshub.example.com"
+```
+
 如果要让 Akashic proactive 轮询 feed 内容，还需要在 `~/.akashic/workspace/proactive_sources.json` 增加：
 
 ```json
